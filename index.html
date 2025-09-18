@@ -3,148 +3,62 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ซื้อขายเวรหมอ • ปฏิทินทั้งปี</title>
+<title>ซื้อขายเวรหมอ • ปฏิทินทั้งปี (Shared DB)</title>
 <style>
-  :root{
-    --bg:#0f172a;        /* slate-900 */
-    --panel:#111827;     /* gray-900 */
-    --muted:#334155;     /* slate-700 */
-    --text:#e5e7eb;      /* gray-200 */
-    --accent:#22c55e;    /* green-500 */
-    --accent-2:#6b7280;  /* gray-500 */
-    --ring:#94a3b8;      /* slate-400 */
-    --danger:#ef4444;    /* red-500 */
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--bg); color:var(--text); font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,'Noto Sans Thai',sans-serif;
-  }
-  header{
-    position:sticky; top:0; z-index:20;
-    backdrop-filter: blur(8px);
-    background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(15,23,42,.6));
-    border-bottom:1px solid rgba(148,163,184,.2);
-  }
-  .container{max-width:1200px; margin:0 auto; padding:16px;}
-  .row{display:grid; gap:12px}
-  .controls{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px}
-  @media (max-width:900px){ .controls{grid-template-columns:1fr 1fr} }
-  @media (max-width:640px){ .controls{grid-template-columns:1fr} }
-
-  .card{background:var(--panel); border:1px solid rgba(148,163,184,.2); border-radius:16px; padding:16px}
-  .btn{
-    appearance:none; border:1px solid rgba(148,163,184,.35); background:#0b1220; color:var(--text);
-    padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;
-  }
-  .btn:hover{border-color:var(--ring)}
-  .btn.primary{background:var(--accent); border-color:transparent; color:#00140a}
-  .btn.ghost{background:transparent}
-  .btn.muted{background:var(--muted); border-color:transparent}
-  .btn.danger{background:var(--danger); border-color:transparent}
-
-  select, input, textarea{
-    width:100%; padding:10px 12px; background:#0b1220; color:var(--text);
-    border:1px solid rgba(148,163,184,.35); border-radius:12px; outline:none;
-  }
-  select:focus, input:focus, textarea:focus{border-color:var(--ring)}
-  label{font-size:12px; opacity:.85}
-
-  .legend{display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:14px}
-  .dot{width:12px; height:12px; border-radius:50%}
-  .dot.green{background:var(--accent)}
-  .dot.gray{background:var(--accent-2)}
-
-  /* YEAR GRID */
-  .year-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-  @media (max-width:1024px){ .year-grid{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:640px){ .year-grid{grid-template-columns:1fr} }
-
-  .month{background:rgba(2,6,23,.5); border:1px solid rgba(148,163,184,.2); border-radius:16px; overflow:hidden}
-  .month h3{margin:0; padding:10px 12px; font-size:16px; background:rgba(148,163,184,.06); border-bottom:1px solid rgba(148,163,184,.15)}
-  .grid{
-    display:grid; grid-template-columns:repeat(7,1fr); gap:2px; padding:8px;
-  }
-  .dow{opacity:.7; font-size:12px; text-align:center; padding:6px 0}
-  .day{
-    min-height:84px; padding:6px; border-radius:10px; background:rgba(148,163,184,.06);
-    border:1px dashed transparent; position:relative; display:flex; flex-direction:column; gap:6px;
-  }
-  .day:hover{border-color:rgba(148,163,184,.25)}
-  .day .d{font-size:12px; opacity:.7}
-  .day .pills{display:flex; flex-direction:column; gap:4px}
-  .pill{
-    display:flex; align-items:center; gap:6px; font-size:12px; line-height:1; padding:6px 8px;
-    border-radius:999px; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35); color:#b7f7c7; cursor:pointer;
-  }
-  .pill.gray{background:rgba(107,114,128,.18); border-color:rgba(107,114,128,.45); color:#e5e7eb}
-  .pill .time{font-weight:700}
-  .pill .dept{opacity:.85}
+  :root{--bg:#0f172a;--panel:#111827;--muted:#334155;--text:#e5e7eb;--accent:#22c55e;--accent-2:#6b7280;--ring:#94a3b8;--danger:#ef4444}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,'Noto Sans Thai',sans-serif}
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(15,23,42,.6));border-bottom:1px solid rgba(148,163,184,.2)}
+  .container{max-width:1200px;margin:0 auto;padding:16px}
+  .row{display:grid;gap:12px}
+  .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media (max-width:900px){.controls{grid-template-columns:1fr 1fr}} @media (max-width:640px){.controls{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:16px}
+  .btn{appearance:none;border:1px solid rgba(148,163,184,.35);background:#0b1220;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+  .btn:hover{border-color:var(--ring)} .btn.primary{background:var(--accent);border-color:transparent;color:#00140a}
+  .btn.ghost{background:transparent} .btn.muted{background:var(--muted);border-color:transparent} .btn.danger{background:var(--danger);border-color:transparent}
+  select,input{width:100%;padding:10px 12px;background:#0b1220;color:var(--text);border:1px solid rgba(148,163,184,.35);border-radius:12px;outline:none}
+  select:focus,input:focus{border-color:var(--ring)} label{font-size:12px;opacity:.85}
+  .legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .dot{width:12px;height:12px;border-radius:50%}.dot.green{background:var(--accent)}.dot.gray{background:var(--accent-2)}
+  .split{display:grid;grid-template-columns:2fr 1fr;gap:16px} @media (max-width:1024px){.split{grid-template-columns:1fr}}
+  .year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} @media (max-width:1024px){.year-grid{grid-template-columns:repeat(2,1fr)}} @media (max-width:640px){.year-grid{grid-template-columns:1fr}}
+  .month{background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.2);border-radius:16px;overflow:hidden}
+  .month h3{margin:0;padding:10px 12px;font-size:16px;background:rgba(148,163,184,.06);border-bottom:1px solid rgba(148,163,184,.15)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px}
+  .dow{opacity:.7;font-size:12px;text-align:center;padding:6px 0}
+  .day{min-height:84px;padding:6px;border-radius:10px;background:rgba(148,163,184,.06);border:1px dashed transparent;display:flex;flex-direction:column;gap:6px}
+  .day:hover{border-color:rgba(148,163,184,.25)} .day .d{font-size:12px;opacity:.7} .day .pills{display:flex;flex-direction:column;gap:4px}
+  .pill{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1;padding:6px 8px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#b7f7c7;cursor:pointer}
+  .pill.gray{background:rgba(107,114,128,.18);border-color:rgba(107,114,128,.45);color:#e5e7eb}
   .empty{opacity:.35}
-
-  /* SIDE */
-  .split{display:grid; grid-template-columns: 2fr 1fr; gap:16px}
-  @media (max-width:1024px){ .split{grid-template-columns:1fr} }
-
-  /* MODAL */
-  dialog{
-    border:none; border-radius:16px; padding:0; width:min(560px, 92vw); background:var(--panel); color:var(--text);
-    box-shadow:0 20px 60px rgba(0,0,0,.6); border:1px solid rgba(148,163,184,.25);
-  }
-  dialog::backdrop{background:rgba(2,6,23,.7)}
-  .modal-header{padding:14px 16px; border-bottom:1px solid rgba(148,163,184,.2); display:flex; justify-content:space-between; align-items:center}
-  .modal-body{padding:16px; display:grid; gap:10px}
-  .modal-actions{padding:16px; border-top:1px solid rgba(148,163,184,.2); display:flex; justify-content:flex-end; gap:8px}
-  .muted-text{opacity:.75; font-size:13px}
-
-  .list{display:grid; gap:10px}
-  .item{display:flex; justify-content:space-between; align-items:center; padding:10px; background:#0b1220; border:1px solid rgba(148,163,184,.25); border-radius:12px}
+  dialog{border:none;border-radius:16px;padding:0;width:min(560px,92vw);background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(148,163,184,.25)}
+  dialog::backdrop{background:rgba(2,6,23,.7)} .modal-header{padding:14px 16px;border-bottom:1px solid rgba(148,163,184,.2);display:flex;justify-content:space-between;align-items:center}
+  .modal-body{padding:16px;display:grid;gap:10px} .modal-actions{padding:16px;border-top:1px solid rgba(148,163,184,.2);display:flex;justify-content:flex-end;gap:8px}
+  .muted-text{opacity:.75;font-size:13px}
+  .list{display:grid;gap:10px}
+  .item{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#0b1220;border:1px solid rgba(148,163,184,.25);border-radius:12px}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-
-  .footer-note{opacity:.7; font-size:12px; text-align:center; padding:8px}
 </style>
 </head>
 <body>
 <header>
   <div class="container row">
-    <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap">
-      <h1 style="margin:0; font-size:20px">🗓️ ซื้อขายเวรหมอ — ปฏิทินทั้งปี</h1>
-      <div class="legend">
-        <span class="dot green"></span> พร้อมขาย
-        <span class="dot gray"></span> ถูกซื้อแล้ว
-      </div>
+    <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <h1 style="margin:0;font-size:20px">🗓️ ซื้อขายเวรหมอ — ปฏิทินทั้งปี (ฐานข้อมูลร่วม)</h1>
+      <div class="legend"><span class="dot green"></span> พร้อมขาย <span class="dot gray"></span> ถูกซื้อแล้ว</div>
     </div>
-
     <div class="controls">
       <div class="card">
         <label>แผนก (Department)</label>
-        <select id="deptFilter">
-  <option value="ALL">ทั้งหมด</option>
-  <option>ER</option>
-  <option>IPD</option>
-  <option>OPD</option>
-  <option>OR</option>
-  <option>LR</option>
-  <option>LAB</option>
-  <option>ANC</option>
-  <option>MED</option>
-  <option>PED</option>
-  <option>SUR</option>
-  <option>ORTHO</option>
-  <option>OB-GYN</option>
-  <option>ANES</option>
-  <option>ICU</option>
-  <option>PT</option>
-  <option>PHARM</option>
-</select>
+        <select id="deptFilter"></select>
       </div>
       <div class="card">
         <label>ชื่อของคุณ (ใช้แยก “ของฉัน”)</label>
         <input id="meName" placeholder="เช่น นพ.สมชาย / พญ.วริศรา" />
       </div>
-      <div class="card" style="display:flex; gap:8px; align-items:end">
+      <div class="card" style="display:flex;gap:8px;align-items:end">
         <button class="btn primary" id="openSell">+ ลงขายเวร</button>
-        <button class="btn ghost" id="resetData" title="ล้างข้อมูลทั้งหมดในเครื่องนี้">ล้างข้อมูล (local)</button>
-        <span class="muted-text">ข้อมูลเก็บในเครื่องของคุณ (localStorage)</span>
+        <button class="btn ghost" id="refresh">รีเฟรช</button>
       </div>
     </div>
   </div>
@@ -152,32 +66,29 @@
 
 <main class="container split">
   <section class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
-      <div>
-        <div style="opacity:.8">ปี</div>
-        <div id="yearLabel" style="font-size:22px; font-weight:800"></div>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div><div style="opacity:.8">ปี</div><div id="yearLabel" style="font-size:22px;font-weight:800"></div></div>
+      <div style="display:flex;gap:8px;align-items:center">
         <button class="btn" id="prevYear">◀ ปีที่แล้ว</button>
         <button class="btn" id="thisYear">ปีนี้</button>
         <button class="btn" id="nextYear">ปีหน้า ▶</button>
       </div>
     </div>
     <div id="yearGrid" class="year-grid"></div>
-    <div class="footer-note">คลิกวันที่เพื่อดู/ซื้อเวรของวันนั้น • คลิก “+ ลงขายเวร” เพื่อประกาศขายใหม่</div>
+    <div class="muted-text" style="text-align:center">คลิกวันที่เพื่อดู/ซื้อเวร • สีเขียว=ขายได้ • สีเทา=ถูกซื้อแล้ว</div>
   </section>
 
   <aside class="card">
     <h3 style="margin-top:0">ของฉัน</h3>
-    <div class="muted-text" style="margin:-4px 0 12px">กำหนด “ชื่อของคุณ” ด้านบนเพื่อกรองรายการ</div>
+    <div class="muted-text" style="margin:-4px 0 12px">ตั้งชื่อด้านบน เพื่อดูเวรที่คุณขาย/ซื้อ</div>
     <div class="list">
       <div>
-        <div style="opacity:.9; font-weight:700; margin-bottom:6px">เวรที่ฉันขาย</div>
+        <div style="opacity:.9;font-weight:700;margin-bottom:6px">เวรที่ฉันขาย</div>
         <div id="mySales" class="list"></div>
       </div>
-      <div style="height:1px; background:rgba(148,163,184,.2)"></div>
+      <div style="height:1px;background:rgba(148,163,184,.2)"></div>
       <div>
-        <div style="opacity:.9; font-weight:700; margin-bottom:6px">เวรที่ฉันซื้อ</div>
+        <div style="opacity:.9;font-weight:700;margin-bottom:6px">เวรที่ฉันซื้อ</div>
         <div id="myBuys" class="list"></div>
       </div>
     </div>
@@ -191,47 +102,30 @@
     <button class="btn ghost" onclick="sellModal.close()">ปิด</button>
   </div>
   <form id="sellForm" class="modal-body">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div>
         <label>แผนก</label>
-        <select name="dept" required>
-  <option>ER</option>
-  <option>IPD</option>
-  <option>OPD</option>
-  <option>OR</option>
-  <option>LR</option>
-  <option>LAB</option>
-  <option>ANC</option>
-  <option>MED</option>
-  <option>PED</option>
-  <option>SUR</option>
-  <option>ORTHO</option>
-  <option>OB-GYN</option>
-  <option>ANES</option>
-  <option>ICU</option>
-  <option>PT</option>
-  <option>PHARM</option>
-</select>
+        <select name="dept" id="deptSell" required></select>
       </div>
       <div>
         <label>ผู้ขาย (ชื่อหมอผู้ลงขาย)</label>
-        <input name="seller" placeholder="เช่น นพ.สมชาย" required />
+        <input name="seller" id="sellerInput" placeholder="เช่น นพ.สมชาย" required />
       </div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div>
         <label>วันที่</label>
         <input type="date" name="date" required />
       </div>
       <div>
         <label>ช่วงเวลาเวร</label>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <input type="time" name="start" required />
           <input type="time" name="end" required />
         </div>
       </div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div>
         <label>ราคา (บาท)</label>
         <input type="number" name="price" min="0" step="100" placeholder="เช่น 3500" required />
@@ -241,7 +135,7 @@
         <input name="note" placeholder="(ไม่บังคับ)" />
       </div>
     </div>
-    <div class="muted-text">เมื่อกด “ลงขายเวร” เวรจะปรากฏบนปฏิทินทันทีเป็นสีเขียว</div>
+    <div class="muted-text">กด “ลงขายเวร” เวรจะขึ้นปฏิทินทันที (สีเขียว)</div>
   </form>
   <div class="modal-actions">
     <button class="btn muted" onclick="sellModal.close()">ยกเลิก</button>
@@ -260,341 +154,210 @@
   </div>
   <div class="modal-body">
     <div id="dayShiftList" class="list"></div>
-    <div class="muted-text">กด “ซื้อเวรนี้” เพื่อจอง เวรจะเปลี่ยนเป็นสีเทา</div>
+    <div class="muted-text">กด “ซื้อเวรนี้” เพื่อจอง → จะเปลี่ยนเป็นสีเทา</div>
   </div>
   <div class="modal-actions">
     <button class="btn" onclick="dayModal.close()">ปิดหน้าต่าง</button>
   </div>
 </dialog>
 
+<!-- Supabase JS v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
-  const $ = (sel, ctx=document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+  const $ = (s,c=document)=>c.querySelector(s);
+  const yearLabel=$("#yearLabel"), grid=$("#yearGrid");
+  const deptFilter=$("#deptFilter"), meName=$("#meName");
+  const openSell=$("#openSell"), refreshBtn=$("#refresh");
+  const sellModal=$("#sellModal"), sellForm=$("#sellForm");
+  const deptSell=$("#deptSell"), sellerInput=$("#sellerInput");
+  const dayModal=$("#dayModal"), dayTitle=$("#dayTitle"), daySubtitle=$("#daySubtitle"), dayShiftList=$("#dayShiftList");
+  const prevYearBtn=$("#prevYear"), thisYearBtn=$("#thisYear"), nextYearBtn=$("#nextYear");
+  const mySales=$("#mySales"), myBuys=$("#myBuys");
 
-  const yearLabel = $("#yearLabel");
-  const grid = $("#yearGrid");
-  const deptFilter = $("#deptFilter");
-  const meName = $("#meName");
+  // ======= ใส่ค่า Project ของคุณตรงนี้ =======
+  const SUPABASE_URL = "https://erqlkkrvszquiiperrvd.supabase.co";   // <-- แทนที่
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVycWxra3J2c3pxdWlpcGVycnZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxOTM4NzcsImV4cCI6MjA3Mzc2OTg3N30.M1PDnajJyNwIbguRut8epPfNwCKUpVT3OKCIbzH7iRw";          // <-- แทนที่
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  const sellModal = $("#sellModal");
-  const sellForm = $("#sellForm");
-  const dayModal = $("#dayModal");
-  const dayTitle = $("#dayTitle");
-  const daySubtitle = $("#daySubtitle");
-  const dayShiftList = $("#dayShiftList");
+  const DEPTS=["ALL","ER","IPD","OPD","OR","LR","LAB","ANC","MED","PED","SUR","ORTHO","OB-GYN","ANES","ICU","PT","PHARM"];
+  function fillDept(){
+    deptFilter.innerHTML=""; DEPTS.forEach(d=>{ const o=document.createElement('option'); o.value=d; o.textContent=(d==="ALL"?"ทั้งหมด":d); deptFilter.appendChild(o); });
+    deptSell.innerHTML=""; DEPTS.filter(d=>d!=="ALL").forEach(d=>{ const o=document.createElement('option'); o.textContent=d; deptSell.appendChild(o); });
+  }
+  fillDept();
 
-  const prevYearBtn = $("#prevYear");
-  const thisYearBtn = $("#thisYear");
-  const nextYearBtn = $("#nextYear");
-  const openSell = $("#openSell");
-  const resetData = $("#resetData");
+  const PREFS_KEY="shift-market.prefs";
+  const prefs=JSON.parse(localStorage.getItem(PREFS_KEY)||"{}");
+  const state={ year: prefs.year || new Date().getFullYear(), dept: prefs.dept || "ALL", me: prefs.me || "", byDate:{}, realtime:null };
+  yearLabel.textContent=state.year; deptFilter.value=state.dept; meName.value=state.me;
+  function pad(n){return String(n).padStart(2,'0');}
+  function savePrefs(){ localStorage.setItem(PREFS_KEY, JSON.stringify({year:state.year,dept:state.dept,me:state.me})); }
 
-  const STORAGE_KEY = "shift-market.v1";
-  const state = {
-    year: new Date().getFullYear(),
-    dept: "ALL",
-    me: "",
-    shifts: loadShifts()
-  };
-
-  // Persist filters/name
-  const PREFS_KEY = "shift-market.prefs";
-  const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
-  if (prefs.me) { meName.value = prefs.me; state.me = prefs.me; }
-  if (prefs.dept) { deptFilter.value = prefs.dept; state.dept = prefs.dept; }
-  if (prefs.year) { state.year = prefs.year; }
-
-  function savePrefs(){
-    localStorage.setItem(PREFS_KEY, JSON.stringify({me: state.me, dept: state.dept, year: state.year}));
+  // ==== DB helpers (map column names) ====
+  function toClient(row){
+    return { id: row.id, dept: row.dept, seller: row.seller, buyer: row.buyer, date: row.date, start: row.time_start, end: row.time_end, price: row.price, note: row.note, createdAt: row.created_at };
+  }
+  function toServer(entry){
+    return { dept: entry.dept, seller: entry.seller, buyer: entry.buyer ?? null, date: entry.date, time_start: entry.start, time_end: entry.end, price: entry.price, note: entry.note ?? null };
   }
 
-  function loadShifts(){
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch(e){ return []; }
-  }
-  function saveShifts(){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shifts));
-  }
-
-  function fmtDateISO(d){ return d.toISOString().slice(0,10); }
-  function fmtThai(d){
-    return d.toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
-  }
-  function pad(n){ return String(n).padStart(2,'0'); }
-
-  function render(){
-    yearLabel.textContent = state.year;
-    grid.innerHTML = "";
-
-    const months = Array.from({length:12}, (_,i)=>i);
-    months.forEach(m => {
-      const monthBox = document.createElement('div');
-      monthBox.className = "month";
-      const monthName = new Date(state.year, m, 1).toLocaleDateString('th-TH', {month:'long'});
-      monthBox.innerHTML = `<h3>${monthName}</h3>`;
-
-      const g = document.createElement('div');
-      g.className = "grid";
-
-      // DOW header (Mon..Sun)
-      const dow = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'];
-      dow.forEach(d => {
-        const el = document.createElement('div');
-        el.className = "dow";
-        el.textContent = d;
-        g.appendChild(el);
-      });
-
-      // Calculate start offset (make Monday=0)
-      const first = new Date(state.year, m, 1);
-      let startIdx = (first.getDay() + 6) % 7; // JS Sun=0..Sat=6 -> Mon=0..Sun=6
-      const daysInMonth = new Date(state.year, m+1, 0).getDate();
-
-      // blanks
-      for(let i=0; i<startIdx; i++){
-        const d = document.createElement('div');
-        d.className = "day empty";
-        g.appendChild(d);
-      }
-      // days
-      for(let day=1; day<=daysInMonth; day++){
-        const cell = document.createElement('div');
-        cell.className = "day";
-        const dTop = document.createElement('div');
-        dTop.className = "d";
-        dTop.textContent = day;
-        const pills = document.createElement('div');
-        pills.className = "pills";
-
-        const dateISO = `${state.year}-${pad(m+1)}-${pad(day)}`;
-        const items = getShiftsForDate(dateISO).filter(f => state.dept === "ALL" ? true : f.dept === state.dept);
-
-        items.forEach(s => {
-          const p = document.createElement('div');
-          p.className = "pill" + (s.buyer ? " gray" : "");
-          p.title = s.note || "";
-          p.innerHTML = `
-            <span class="time">${s.start}-${s.end}</span>
-            <span class="dept">• ${s.dept}</span>
-          `;
-          p.addEventListener('click', () => openDay(dateISO));
-          pills.appendChild(p);
-        });
-
-        cell.appendChild(dTop);
-        cell.appendChild(pills);
-        cell.addEventListener('click', () => openDay(dateISO));
-        g.appendChild(cell);
-      }
-
-      monthBox.appendChild(g);
-      grid.appendChild(monthBox);
-    });
-
+  async function loadYear(){
+    const start=`${state.year}-01-01`, end=`${state.year}-12-31`;
+    const { data, error } = await sb.from("shifts").select("id,dept,seller,buyer,date,time_start,time_end,price,note,created_at").gte("date", start).lte("date", end);
+    if(error){ console.error(error); return; }
+    const byDate={};
+    (data||[]).map(toClient).forEach(s=>{ (byDate[s.date]=byDate[s.date]||[]).push(s); });
+    Object.values(byDate).forEach(arr=>arr.sort((a,b)=>(a.start||"").localeCompare(b.start||"")));
+    state.byDate=byDate;
+    renderYear(); if(currentDay) renderDay(currentDay);
     renderMine();
   }
 
-  function getShiftsForDate(dateISO){
-    return state.shifts.filter(s => s.date === dateISO);
+  // realtime
+  let currentDay=null;
+  async function subscribeRealtime(){
+    if(state.realtime) await sb.removeChannel(state.realtime);
+    const channel = sb.channel("shifts-realtime")
+      .on("postgres_changes",{ event:"*", schema:"public", table:"shifts" }, payload=>{
+        const d = (payload.new?.date) || (payload.old?.date);
+        const y = d ? Number(String(d).slice(0,4)) : null;
+        if(!y || y===state.year){ loadYear(); }
+      }).subscribe();
+    state.realtime = channel;
   }
 
-  function openDay(dateISO){
-    const d = new Date(dateISO+"T00:00:00");
-    dayTitle.textContent = d.toLocaleDateString('th-TH', {day:'numeric', month:'long', year:'numeric'});
-    daySubtitle.textContent = "แผนกที่แสดง: " + (state.dept === "ALL" ? "ทั้งหมด" : state.dept);
-
-    const items = getShiftsForDate(dateISO).filter(f => state.dept === "ALL" ? true : f.dept === state.dept);
-    dayShiftList.innerHTML = "";
-
-    if(items.length === 0){
-      const none = document.createElement('div');
-      none.className = "muted-text";
-      none.textContent = "ยังไม่มีเวรในวันนี้สำหรับแผนกที่เลือก";
-      dayShiftList.appendChild(none);
-    } else {
-      items.sort((a,b) => a.start.localeCompare(b.start));
-      items.forEach(s => {
-        const it = document.createElement('div');
-        it.className = "item";
-        const left = document.createElement('div');
-        left.innerHTML = `
-          <div><strong>${s.dept}</strong> • <span class="mono">${s.start}-${s.end}</span> • ${s.price.toLocaleString()} บาท</div>
-          <div class="muted-text">ผู้ขาย: ${s.seller}${s.note ? " • หมายเหตุ: " + s.note : ""}</div>
-          ${s.buyer ? `<div class="muted-text">ผู้ซื้อ: ${s.buyer}</div>` : ""}
-        `;
-        const right = document.createElement('div');
-        if(!s.buyer){
-          const buyBtn = document.createElement('button');
-          buyBtn.className = "btn primary";
-          buyBtn.textContent = "ซื้อเวรนี้";
-          buyBtn.addEventListener('click', () => buyShift(s.id));
-          right.appendChild(buyBtn);
-        } else {
-          const tag = document.createElement('span');
-          tag.className = "btn muted";
-          tag.textContent = "ถูกซื้อแล้ว";
-          right.appendChild(tag);
-        }
-
-        const delBtn = document.createElement('button');
-        delBtn.className = "btn danger";
-        delBtn.textContent = "ลบ";
-        delBtn.title = "ลบประกาศนี้";
-        delBtn.style.marginLeft = "8px";
-        delBtn.addEventListener('click', () => {
-          if(confirm("ยืนยันลบประกาศเวรนี้?")){
-            state.shifts = state.shifts.filter(x => x.id !== s.id);
-            saveShifts(); render(); openDay(s.date);
-          }
+  function renderYear(){
+    yearLabel.textContent=state.year;
+    grid.innerHTML="";
+    const months=Array.from({length:12},(_,i)=>i);
+    months.forEach(m=>{
+      const monthBox=document.createElement('div'); monthBox.className="month";
+      const monthName=new Date(state.year,m,1).toLocaleDateString('th-TH',{month:'long'}); monthBox.innerHTML=`<h3>${monthName}</h3>`;
+      const g=document.createElement('div'); g.className="grid";
+      ['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].forEach(d=>{ const el=document.createElement('div'); el.className="dow"; el.textContent=d; g.appendChild(el); });
+      const first=new Date(state.year,m,1); let startIdx=(first.getDay()+6)%7; const daysInMonth=new Date(state.year,m+1,0).getDate();
+      for(let i=0;i<startIdx;i++){ const d=document.createElement('div'); d.className="day empty"; g.appendChild(d); }
+      for(let day=1; day<=daysInMonth; day++){
+        const cell=document.createElement('div'); cell.className="day";
+        const dTop=document.createElement('div'); dTop.className="d"; dTop.textContent=day;
+        const pills=document.createElement('div'); pills.className="pills";
+        const dateISO=`${state.year}-${pad(m+1)}-${pad(day)}`;
+        const items=(state.byDate[dateISO]||[]).filter(f=> state.dept==="ALL" ? true : f.dept===state.dept);
+        items.forEach(s=>{
+          const p=document.createElement('div'); p.className="pill"+(s.buyer?" gray":""); p.title=s.note||"";
+          p.innerHTML=`<span class="time">${s.start||"--"}-${s.end||"--"}</span><span class="dept">• ${s.dept}</span>`;
+          p.addEventListener('click',(ev)=>{ ev.stopPropagation(); openDay(dateISO); }); pills.appendChild(p);
         });
-        right.appendChild(delBtn);
-
-        it.appendChild(left);
-        it.appendChild(right);
-        dayShiftList.appendChild(it);
-      });
-    }
-
-    dayModal.showModal();
+        cell.appendChild(dTop); cell.appendChild(pills);
+        cell.addEventListener('click',()=>openDay(dateISO));
+        g.appendChild(cell);
+      }
+      monthBox.appendChild(g); grid.appendChild(monthBox);
+    });
   }
 
-  function buyShift(id){
-    const me = state.me || prompt("ใส่ชื่อผู้ซื้อ (เช่น พญ.วริศรา):") || "";
-    if(!me) return;
-    const idx = state.shifts.findIndex(s => s.id === id);
-    if(idx >= 0){
-      state.shifts[idx].buyer = me;
-      saveShifts();
-      render();
-      const backDate = state.shifts[idx].date;
-      openDay(backDate);
-    }
+  function openDay(dateISO){ currentDay=dateISO; dayModal.showModal(); renderDay(dateISO); }
+  function renderDay(dateISO){
+    const d=new Date(dateISO+"T00:00:00");
+    dayTitle.textContent=d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+    daySubtitle.textContent="แผนกที่แสดง: "+(state.dept==="ALL"?"ทั้งหมด":state.dept);
+    const items=(state.byDate[dateISO]||[]).filter(f=> state.dept==="ALL" ? true : f.dept===state.dept);
+    dayShiftList.innerHTML="";
+    if(items.length===0){ const none=document.createElement('div'); none.className="muted-text"; none.textContent="ยังไม่มีเวรในวันนี้สำหรับแผนกที่เลือก"; dayShiftList.appendChild(none); return; }
+    items.forEach(s=>{
+      const it=document.createElement('div'); it.className="item";
+      const left=document.createElement('div');
+      left.innerHTML=`<div><strong>${s.dept}</strong> • <span class="mono">${s.start||"--"}-${s.end||"--"}</span> • ${(s.price||0).toLocaleString()} บาท</div>
+                      <div class="muted-text">ผู้ขาย: ${s.seller||"-"}${s.note?" • หมายเหตุ: "+s.note:""}</div>
+                      ${s.buyer?`<div class="muted-text">ผู้ซื้อ: ${s.buyer}</div>`:""}`;
+      const right=document.createElement('div');
+      if(!s.buyer){ const buyBtn=document.createElement('button'); buyBtn.className="btn primary"; buyBtn.textContent="ซื้อเวรนี้";
+        buyBtn.addEventListener('click',()=>buyShift(s.id)); right.appendChild(buyBtn); }
+      else { const tag=document.createElement('span'); tag.className="btn muted"; tag.textContent="ถูกซื้อแล้ว"; right.appendChild(tag); }
+      const delBtn=document.createElement('button'); delBtn.className="btn danger"; delBtn.textContent="ลบ"; delBtn.style.marginLeft="8px";
+      delBtn.addEventListener('click',()=>deleteShift(s.id)); right.appendChild(delBtn);
+      it.appendChild(left); it.appendChild(right); dayShiftList.appendChild(it);
+    });
   }
 
-  function renderMine(){
-    const mySales = $("#mySales");
-    const myBuys = $("#myBuys");
-    mySales.innerHTML = "";
-    myBuys.innerHTML = "";
+  async function createShift(entry){
+    const { error } = await sb.from("shifts").insert(toServer(entry));
+    if(error) alert("ลงขายไม่สำเร็จ: "+error.message);
+  }
+  async function buyShift(id){
+    const buyer = (state.me || prompt("ใส่ชื่อผู้ซื้อ:") || "").trim(); if(!buyer) return;
+    const { error } = await sb.from("shifts").update({ buyer }).eq("id", id);
+    if(error) alert("ซื้อไม่สำเร็จ: "+error.message);
+  }
+  async function deleteShift(id){
+    if(!confirm("ยืนยันลบประกาศเวรนี้?")) return;
+    const { error } = await sb.from("shifts").delete().eq("id", id);
+    if(error) alert("ลบไม่สำเร็จ: "+error.message);
+  }
 
-    const me = (state.me || "").trim();
+  // mine
+  async function renderMine(){
+    mySales.innerHTML=""; myBuys.innerHTML="";
+    const me=(state.me||"").trim();
     if(!me){
-      mySales.innerHTML = `<div class="muted-text">ยังไม่ได้ตั้งชื่อของคุณ</div>`;
-      myBuys.innerHTML  = `<div class="muted-text">ยังไม่ได้ตั้งชื่อของคุณ</div>`;
+      mySales.innerHTML=`<div class="muted-text">ยังไม่ได้ตั้งชื่อของคุณ</div>`;
+      myBuys.innerHTML =`<div class="muted-text">ยังไม่ได้ตั้งชื่อของคุณ</div>`;
       return;
     }
-
-    const sales = state.shifts.filter(s => s.seller === me).sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
-    const buys  = state.shifts.filter(s => s.buyer  === me).sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
-
-    if(sales.length === 0) mySales.innerHTML = `<div class="muted-text">ยังไม่มีเวรที่คุณขาย</div>`;
-    if(buys.length  === 0) myBuys.innerHTML  = `<div class="muted-text">ยังไม่มีเวรที่คุณซื้อ</div>`;
-
-    sales.forEach(s => {
-      const el = document.createElement('div');
-      el.className = "item";
-      el.innerHTML = `
-        <div>
-          <div><strong>${s.dept}</strong> • <span class="mono">${s.date} ${s.start}-${s.end}</span> • ${s.price.toLocaleString()} บ.</div>
-          <div class="muted-text">${s.buyer ? "ผู้ซื้อ: "+s.buyer : "ยังไม่ถูกซื้อ"}</div>
-        </div>
-        <div>
-          ${!s.buyer ? `<button class="btn danger" data-del="${s.id}">ลบ</button>` : ""}
-        </div>
-      `;
+    const [s1,s2] = await Promise.all([
+      sb.from("shifts").select("id,dept,seller,buyer,date,time_start,time_end,price,note").eq("seller", me),
+      sb.from("shifts").select("id,dept,seller,buyer,date,time_start,time_end,price,note").eq("buyer", me),
+    ]);
+    const sales=(s1.data||[]).map(toClient).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+    const buys =(s2.data||[]).map(toClient).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+    if(sales.length===0) mySales.innerHTML=`<div class="muted-text">ยังไม่มีเวรที่คุณขาย</div>`;
+    if(buys.length===0)  myBuys .innerHTML=`<div class="muted-text">ยังไม่มีเวรที่คุณซื้อ</div>`;
+    sales.forEach(s=>{
+      const el=document.createElement('div'); el.className="item";
+      el.innerHTML=`<div><div><strong>${s.dept}</strong> • <span class="mono">${s.date} ${s.start}-${s.end}</span> • ${(s.price||0).toLocaleString()} บ.</div>
+                    <div class="muted-text">${s.buyer?"ผู้ซื้อ: "+s.buyer:"ยังไม่ถูกซื้อ"}</div></div>
+                    <div>${!s.buyer?`<button class="btn danger" data-del="${s.id}">ลบ</button>`:""}</div>`;
       mySales.appendChild(el);
-      const db = el.querySelector('[data-del]');
-      if(db){
-        db.addEventListener('click', () => {
-          if(confirm("ลบประกาศนี้?")){
-            state.shifts = state.shifts.filter(x => x.id !== s.id);
-            saveShifts(); render();
-          }
-        });
-      }
+      const db=el.querySelector('[data-del]'); if(db) db.addEventListener('click',()=>deleteShift(s.id));
     });
-
-    buys.forEach(s => {
-      const el = document.createElement('div');
-      el.className = "item";
-      el.innerHTML = `
-        <div>
-          <div><strong>${s.dept}</strong> • <span class="mono">${s.date} ${s.start}-${s.end}</span> • ${s.price.toLocaleString()} บ.</div>
-          <div class="muted-text">ผู้ขาย: ${s.seller}${s.note ? " • "+s.note : ""}</div>
-        </div>
-        <div><button class="btn" onclick="openDay('${s.date}')">ดู</button></div>
-      `;
+    buys.forEach(s=>{
+      const el=document.createElement('div'); el.className="item";
+      el.innerHTML=`<div><div><strong>${s.dept}</strong> • <span class="mono">${s.date} ${s.start}-${s.end}</span> • ${(s.price||0).toLocaleString()} บ.</div>
+                    <div class="muted-text">ผู้ขาย: ${s.seller}${s.note?" • "+s.note:""}</div></div>
+                    <div><button class="btn" onclick="document.querySelector('#dayModal').open || openDay('${s.date}')">ดู</button></div>`;
       myBuys.appendChild(el);
     });
   }
 
-  // Handlers
-  deptFilter.addEventListener('change', () => {
-    state.dept = deptFilter.value;
-    savePrefs(); render();
-  });
-  meName.addEventListener('input', () => {
-    state.me = meName.value.trim();
-    savePrefs(); render();
-  });
-
-  openSell.addEventListener('click', () => {
-    // default date: today
-    const today = new Date();
-    const iso = fmtDateISO(today);
-    sellForm.date.value = iso;
-    sellForm.seller.value = state.me || "";
-    sellForm.dept.value = state.dept === "ALL" ? "ER" : state.dept;
-    sellForm.start.value = "08:00";
-    sellForm.end.value = "16:00";
-    sellForm.price.value = 3000;
-    sellForm.note.value = "";
+  // events
+  deptFilter.addEventListener('change',()=>{ state.dept=deptFilter.value; savePrefs(); renderYear(); if(currentDay) renderDay(currentDay); });
+  meName.addEventListener('input',()=>{ state.me=meName.value.trim(); savePrefs(); renderMine(); });
+  prevYearBtn.addEventListener('click',()=>{ state.year-=1; savePrefs(); loadYear(); });
+  nextYearBtn.addEventListener('click',()=>{ state.year+=1; savePrefs(); loadYear(); });
+  thisYearBtn.addEventListener('click',()=>{ state.year=new Date().getFullYear(); savePrefs(); loadYear(); });
+  refreshBtn.addEventListener('click',()=>loadYear());
+  openSell.addEventListener('click',()=>{
+    const today=new Date(); sellForm.date.value=today.toISOString().slice(0,10);
+    sellerInput.value=state.me||""; if(state.dept!=="ALL") deptSell.value=state.dept;
+    sellForm.start.value="08:00"; sellForm.end.value="16:00"; sellForm.price.value=3000; sellForm.note.value="";
     sellModal.showModal();
   });
-
-  sellForm.addEventListener('submit', (e) => {
+  sellForm.addEventListener('submit', async (e)=>{
     e.preventDefault();
-    const fd = new FormData(sellForm);
-    const entry = {
-      id: crypto.randomUUID(),
-      dept: fd.get('dept'),
-      seller: (fd.get('seller')||"").trim(),
-      date: fd.get('date'),
-      start: fd.get('start'),
-      end: fd.get('end'),
-      price: Number(fd.get('price')||0),
-      note: (fd.get('note')||"").trim(),
-      buyer: null,
-      createdAt: Date.now()
-    };
-    if(!entry.seller){ alert("กรอกชื่อผู้ขาย"); return; }
-    if(entry.end <= entry.start){ alert("เวลาจบต้องมากกว่าเวลาเริ่ม"); return; }
-    state.shifts.push(entry);
-    saveShifts();
-    sellModal.close();
-    render();
-    // open the day dialog for quick view
-    openDay(entry.date);
+    const fd=new FormData(sellForm);
+    const start=fd.get('start'), end=fd.get('end');
+    if(end<=start){ alert("เวลาจบต้องมากกว่าเวลาเริ่ม"); return; }
+    await createShift({ dept: fd.get('dept'), seller: (fd.get('seller')||"").trim(), date: fd.get('date'),
+      start, end, price: Number(fd.get('price')||0), note: (fd.get('note')||"").trim(), buyer: null });
+    sellModal.close(); openDay(fd.get('date'));
   });
+  dayModal.addEventListener('close',()=>{ currentDay=null; });
 
-  resetData.addEventListener('click', () => {
-    if(confirm("ล้างข้อมูลประกาศทั้งหมดในเครื่องนี้?")){
-      state.shifts = [];
-      saveShifts(); render();
-    }
-  });
-
-  prevYearBtn.addEventListener('click', () => { state.year -= 1; savePrefs(); render(); });
-  nextYearBtn.addEventListener('click', () => { state.year += 1; savePrefs(); render(); });
-  thisYearBtn.addEventListener('click', () => { state.year = new Date().getFullYear(); savePrefs(); render(); });
-
-  // Initialize: jump to THIS YEAR (per requirement “ทั้งปีนี้”)
-  state.year = new Date().getFullYear();
-  savePrefs();
-  render();
+  // init
+  (async function init(){
+    renderYear(); await loadYear(); await subscribeRealtime(); await renderMine();
+  })();
 })();
 </script>
 </body>
